@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>notWuschel Client</title>
+<meta name="description" content="Minecraft-Launcher und Client für Windows: Modpacks von Modrinth, Welt-Sicherungen, Screenshots und mehr FPS auf schwachen PCs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12062b">
+<meta property="og:title" content="notWuschel Client">
+<meta property="og:description" content="Minecraft-Launcher und Client für Windows. Kostenlos.">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--deep:#12062b;--night:#08030f;--violet:#5a1ce0;--lilac:#c9b3ff;--ink:#f6f2ff;--soft:#c3b7dc;--line:#3b2468;--gold:#ffc53d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--lilac)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+section{padding-block:clamp(56px,8vw,104px)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:900;font-style:italic;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(42px,7.2vw,84px)}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:20px;line-height:1.3}
+h2+p{margin-top:14px;max-width:62ch;color:var(--soft)}
+nav{display:flex;align-items:center;gap:8px 26px;padding-block:20px}
+nav a{color:var(--ink);text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .logo{display:flex;align-items:center;gap:12px;margin-right:auto;font-weight:900;font-style:italic;font-size:22px}
+nav .logo:hover{text-decoration:none}
+.top{background:linear-gradient(180deg,rgba(18,6,43,.5),var(--deep) 88%),url(img/burg.jpg) center 28%/cover var(--deep)}
+.hero{text-align:center;padding-top:clamp(36px,6vw,76px)}
+.hero p{margin:18px auto 0;max-width:52ch;font-size:clamp(18px,2vw,21px)}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:16px;font-weight:700;font-size:18px;text-decoration:none;border:1px solid var(--lilac);color:var(--ink);background:rgba(8,3,15,.55)}
+.btn.main{background:var(--violet);border-color:var(--violet)}
+.btn:hover{background:#3b1a80}.btn.main:hover{background:#6d31f0}
+.hero small,.note{display:block;margin-top:16px;font-size:14px;color:var(--soft)}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px #000a}
+.hero .shot{margin:clamp(36px,5vw,60px) auto -90px;width:100%;max-width:1060px}
+.first{padding-top:clamp(150px,16vw,200px)}
+.duo{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,72px);align-items:center}
+.duo+.duo{margin-top:clamp(56px,8vw,110px)}
+.duo.flip{grid-template-columns:7fr 5fr}.duo.flip img{order:-1}
+.duo p{margin-top:14px;color:var(--soft)}
+.violet{background:var(--violet)}
+.violet h2+p{color:#ece4ff}
+.bars{margin-top:40px;display:grid;gap:26px}
+.bar b{display:block;margin-bottom:8px}
+.bar div{display:flex;align-items:center;gap:12px;margin-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar i{height:26px;border-radius:6px;background:#a98bf5;flex:none}
+.bar .on i{background:#fff}.bar .on{font-weight:800;font-size:20px}
+.violet .note{color:#ece4ff;max-width:76ch}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,56px);margin-top:40px}
+.mods div{border-top:1px solid var(--line);padding-top:16px}
+.mods p{margin-top:6px;color:var(--soft)}
+.get{background:var(--deep)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.box{padding:clamp(22px,3vw,36px);border-radius:20px;background:#1d0c42;display:flex;flex-direction:column;align-items:flex-start}
+.box ol{margin:16px 0 26px;padding-left:22px;color:var(--soft)}
+.box li+li{margin-top:8px}
+.box .btn{margin-top:auto}
+.sum{margin-top:14px;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:19px;min-height:32px}
+details p{margin-top:10px;max-width:72ch;color:var(--soft)}
+.faq{margin-top:34px}
+footer{padding-block:34px 44px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px}
+@media(max-width:820px){.duo,.duo.flip,.cols{grid-template-columns:minmax(0,1fr)}.duo.flip img{order:0}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:not(.logo):not(.keep){display:none}.hero .shot{margin-bottom:-50px}.first{padding-top:110px}}
+@media(max-width:520px){.mods{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap" aria-label="Hauptmenü">
+    <a class="logo" href="#"><img src="img/icon.png" width="40" height="40" alt="">notWuschel</a>
+    <a href="#launcher">Launcher</a><a href="#fps">FPS</a><a href="#client">Client</a><a href="#fragen">Fragen</a><a class="keep" href="#download">Download</a>
+  </nav>
+  <div class="wrap hero">
+    <h1>notWuschel Client</h1>
+    <p>Ein Launcher für alle deine Modpacks und ein Minecraft-Client, der auch auf alten PCs läuft.</p>
+    <div class="go">
+      <a class="btn main" href="download/notWuschel-Launcher.exe" download>Für Windows herunterladen</a>
+      <a class="btn" href="#client">Was kann der Client?</a>
+    </div>
+    <small>Version 1.1 · 3,1 MB · kostenlos · Windows 10 und 11</small>
+    <img class="shot" src="img/home.jpg" width="1260" height="770" alt="Startseite des Launchers mit Startknopf, News, Mods und Schnelleinstellungen">
+  </div>
+</header>
+
+<main>
+<section class="first" id="launcher">
+  <div class="wrap">
+    <div class="duo">
+      <div><h2>Modpacks mit einem Klick</h2><p>Durchsuche Modrinth direkt im Launcher und installiere Modpacks samt Mods, Shadern und Ressourcenpaketen. Oder baue dein eigenes mit Vanilla, Fabric, Forge, NeoForge oder Quilt. Das passende Java lädt der Launcher selbst.</p></div>
+      <img class="shot" loading="lazy" src="img/modpacks.jpg" width="1260" height="770" alt="Suche nach Modpacks im Launcher">
+    </div>
+    <div class="duo flip">
+      <div><h2>Deine Welt ist sicher</h2><p>Neu in 1.1: Sichere Welten von Hand oder automatisch vor jedem Start. Eine zurückgeholte Welt kommt neu dazu, deine jetzige bleibt unverändert.</p></div>
+      <img class="shot" loading="lazy" src="img/sicherungen.jpg" width="1260" height="770" alt="Liste der gesicherten Welten">
+    </div>
+    <div class="duo">
+      <div><h2>Alle Screenshots an einem Ort</h2><p>Neu in 1.1: Die Galerie sammelt deine Bilder aus allen Modpacks. Öffnen, kopieren oder im Ordner zeigen, ohne langes Suchen. Stürzt Minecraft ab, nennt der Launcher bekannte Ursachen in Klartext.</p></div>
+      <img class="shot" loading="lazy" src="img/screenshots.jpg" width="1260" height="770" alt="Galerie mit Screenshots">
+    </div>
+  </div>
+</section>
+
+<section class="violet" id="fps">
+  <div class="wrap">
+    <h2>Gemessen auf einem PC von 2010</h2>
+    <p>Core i7 930 mit Radeon HD 5700. Oben ohne, unten mit den Performance-Modulen.</p>
+    <div class="bars" id="bars"></div>
+    <p class="note">Fenster 854 × 480, VSync aus, Median aus 3 Durchläufen. Die dynamische Sichtweite gewinnt FPS, weil sie weniger Chunks zeichnet. In reiner Landschaft bei gleicher Sichtweite bringen die Module fast nichts (154 zu 157 FPS). Dein PC liefert andere Werte.</p>
+  </div>
+</section>
+
+<section id="client">
+  <div class="wrap">
+    <h2>Das steckt im Client</h2>
+    <p>Eine Fabric-Mod für Minecraft 1.21.10. Im Spiel öffnest du alles mit der rechten Umschalttaste.</p>
+    <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<section class="get" id="download">
+  <div class="wrap">
+    <h2>Herunterladen</h2>
+    <p>Du brauchst Minecraft: Java Edition und ein Microsoft-Konto.</p>
+    <div class="cols">
+      <div class="box">
+        <h3>Launcher mit Client</h3>
+        <ol>
+          <li>EXE herunterladen und starten, eine Installation gibt es nicht.</li>
+          <li>Modpack aussuchen oder den Client nehmen, er ist schon angelegt.</li>
+          <li>Anmelden und spielen. Dafür braucht der Launcher eine <a href="#appid">App-ID von Microsoft</a>.</li>
+        </ol>
+        <a class="btn main" href="download/notWuschel-Launcher.exe" download>Launcher (.exe)</a>
+        <p class="sum">SHA-256: a30c5582ae680d9cbc641e852575dddc04b27504e19491d8eaa1e32c589cd15e</p>
+      </div>
+      <div class="box">
+        <h3>Nur der Client als Mod</h3>
+        <ol>
+          <li><a href="https://fabricmc.net/use/installer/">Fabric Loader</a> für 1.21.10 installieren.</li>
+          <li><a href="https://modrinth.com/mod/fabric-api/versions?g=1.21.10">Fabric API</a> und den Client in <code>%APPDATA%\.minecraft\mods</code> legen.</li>
+          <li>Im normalen Minecraft Launcher das Fabric-Profil starten. Eine App-ID brauchst du hier nicht.</li>
+        </ol>
+        <a class="btn" href="download/notwuschel-client-mc1.21.10-1.0.0.jar" download>Client (.jar)</a>
+        <p class="sum">SHA-256: 19a735382daaa4c8c08beb80a09d3865ec5abeb465f304513352923339667421</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fragen">
+  <div class="wrap">
+    <h2>Fragen</h2>
+    <div class="faq">
+      <details id="appid" open><summary>Warum brauche ich eine App-ID?</summary><p>Microsoft und Mojang lassen nur Launcher anmelden, die sie freigegeben haben. Der notWuschel Launcher hat noch keine eigene Freigabe. Bis dahin kannst du in den Einstellungen eine eigene App-ID eintragen, oder du nimmst den Client als Mod im normalen Minecraft Launcher.</p></details>
+      <details><summary>Windows oder mein Virenscanner warnt. Warum?</summary><p>Die EXE ist neu und nicht signiert, und sie lädt Spieldateien nach. Manche Scanner sperren so etwas vorsorglich. Schalte deinen Schutz dafür nicht ab. Vergleiche die SHA-256-Prüfsumme oben, und wenn du unsicher bist, nimm die Mod.</p></details>
+      <details><summary>Ist das auf Servern erlaubt?</summary><p>Das entscheidet jeder Server selbst. Freelook ist auf manchen verboten und deshalb ab Werk ausgeschaltet. Lies im Zweifel die Regeln des Servers.</p></details>
+      <details><summary>Sammelt der Launcher Daten?</summary><p>Nein. Er verbindet sich nur für das, was du gerade tust: mit Mojang, Modrinth, den Mod-Loadern, Microsoft bei der Anmeldung und den Servern, die du ansiehst.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>notWuschel Client, MIT-Lizenz</span><a href="https://github.com/notWuschel-Client/notwuschel">Projekt auf GitHub</a><span>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</span></div></footer>
+
+<script>
+{
+  const bars = [['150 Mobs hinter einer Wand', 182, 417], ['Landschaft mit dynamischer Sichtweite', 154, 272], ['Viele Chunks auf einmal laden', 216, 270]];
+  document.getElementById('bars').innerHTML = bars.map(([name, off, on]) =>
+    `<div class="bar"><b>${name}</b><div><i style="width:${off / 417 * 68}%"></i>${off} FPS</div><div class="on"><i style="width:${on / 417 * 68}%"></i>${on} FPS</div></div>`).join('');
+  const mods = [
+    ['Performance', 'FPS Engine, Sodium+, Memory und Boost mit Profilen von Potato bis Extreme FPS.'],
+    ['HUD', 'FPS, Ping, Koordinaten, Biom, RAM, CPU und mehr. Im Editor frei verschiebbar.'],
+    ['PvP', 'Keystrokes, CPS Counter, Armor Status, Trankeffekte und eigenes Fadenkreuz.'],
+    ['Utility', 'Toggle Sprint und Sneak, Zoom mit C, Freelook.'],
+    ['Render', 'Dynamisches Licht, Umhänge (nur für dich sichtbar) und Shader zusammen mit Iris.'],
+    ['Visuals', 'Motion Blur, Item Physics, eigenes Wetter und eigene Partikel.']];
+  document.getElementById('mods').innerHTML = mods.map(([name, text]) => `<div><h3>${name}</h3><p>${text}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
